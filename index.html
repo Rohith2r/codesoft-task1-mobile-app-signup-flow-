@@ -1,0 +1,87 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile App Signup Flow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <form id="signupForm" novalidate>
+            
+            <div class="form-step step-active" id="step1">
+                <h2>Create Account</h2>
+                <p class="subtitle">Let's start with the basics to personalize your experience.</p>
+                
+                <div class="input-group">
+                    <label for="fullName">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="far fa-user input-icon"></i>
+                        <input type="text" id="fullName" placeholder="John Doe" required>
+                    </div>
+                    <span class="error-msg" id="nameError">Name is required</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="far fa-envelope input-icon"></i>
+                        <input type="email" id="email" placeholder="name@example.com" required>
+                    </div>
+                    <span class="error-msg" id="emailError">Please enter a valid email</span>
+                </div>
+
+                <button type="button" class="btn btn-next" onclick="nextStep(1, 2)">Continue</button>
+            </div>
+
+            <div class="form-step" id="step2">
+                <h2>Set Password</h2>
+                <p class="subtitle">Make sure it's secure to protect your personal data.</p>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="password" placeholder="At least 8 characters" required>
+                    </div>
+                    <span class="error-msg" id="passwordError">Password must be at least 8 characters</span>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-prev" onclick="prevStep(2, 1)">Back</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep(2, 3)">Continue</button>
+                </div>
+            </div>
+
+            <div class="form-step text-center" id="step3">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 id="welcomeHeading">Welcome!</h2>
+                <p class="subtitle">Your account has been successfully created. Enjoy exploring the app!</p>
+                
+                <button type="submit" class="btn btn-submit">Get Started</button>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="first.js"></script>
+</body>
+</html>
